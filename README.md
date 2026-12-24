@@ -9,6 +9,9 @@ A free, beginner-friendly storefront prototype published with GitHub Pages.
 
 ## Current features
 
+- Installable web-app manifest, branded icon and offline shell caching for the dashboard/storefront
+- Customer order basket is saved in the same browser and restored after a page refresh
+
 - Dubai Fashion branded dashboard and responsive customer storefront
 - Product name, price, description, photo upload, resize and browser-side adjustments
 - Photo brightness, contrast, saturation and preset visual filters; edited photo download
@@ -28,6 +31,8 @@ A free, beginner-friendly storefront prototype published with GitHub Pages.
 5. Wait for GitHub Pages deployment, then open the customer storefront.
 
 The exported JSON embeds product images as image data, so it can become large. Browser storage limits may restrict the number or size of products.
+
+The offline shell caches the dashboard and storefront pages. The latest product catalog still needs an internet connection to refresh; the service worker checks the network for `products.json` before using a cached copy.
 
 ## Important limitations
 
