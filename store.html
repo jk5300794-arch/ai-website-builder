@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff7fb">
+<meta name="description" content="Discover the latest fashion collection at Dubai Fashion. Browse products and place an order through WhatsApp.">
 <title>Dubai Fashion — Shop the Collection</title>
 <style>
 :root{--ink:#241b27;--muted:#817584;--pink:#e94e9b;--pale:#fff1f8;--line:#f1e4ed}
@@ -15,59 +16,108 @@ nav{display:flex;gap:22px;align-items:center}nav a{color:var(--ink);text-decorat
 h1{font-size:clamp(38px,6vw,66px);line-height:1.05;letter-spacing:-2px;margin:14px auto;max-width:850px}
 .hero p{color:var(--muted);max-width:560px;margin:0 auto 22px}
 .button,.order{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--pink),#d73586);color:white;text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:750}
-main{max-width:1200px;margin:auto;padding:42px 22px 70px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:20px}
+main{max-width:1200px;margin:auto;padding:42px 22px 30px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:20px}
 h2{font-size:28px;letter-spacing:-.8px;margin:0}.muted{color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
 .card{border:1px solid var(--line);border-radius:18px;padding:12px;background:white;box-shadow:0 12px 35px rgba(72,30,58,.06);min-width:0}
 .card img{width:100%;height:270px;object-fit:cover;border-radius:12px;background:var(--pale)}
-.card .add{display:flex;width:100%;justify-content:center;border:0;cursor:pointer;background:#201923;color:white;text-decoration:none;padding:11px 14px;border-radius:10px;font-weight:750;margin-top:10px}
-.cartbar{position:sticky;bottom:12px;margin:20px auto 0;max-width:520px;background:#241b27;color:white;padding:13px 16px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 30px #241b2740}.cartbar button{background:#fff;color:#241b27;border:0;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}
-.assist{position:fixed;right:18px;bottom:18px;z-index:5}.assist-toggle{border:0;border-radius:50px;padding:13px 18px;background:var(--pink);color:white;font-weight:800;box-shadow:0 8px 25px #d7358640;cursor:pointer}.assist-panel{display:none;width:min(330px,calc(100vw - 36px));background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 15px 45px #241b2725}.assist-panel.open{display:block}.assist-panel h3{margin:0 0 8px}.assist-panel button{display:block;width:100%;text-align:left;background:#fff5fa;border:1px solid var(--line);padding:9px;border-radius:9px;margin:7px 0;cursor:pointer;color:var(--ink)}.assist-answer{font-size:14px;color:var(--muted);padding:9px;background:#fffafd;border-radius:9px;min-height:48px}
+.card .add{display:flex;width:100%;justify-content:center;border:0;cursor:pointer;background:#201923;color:white;padding:11px 14px;border-radius:10px;font-weight:750;margin-top:10px}
 .card h3{font-size:18px;margin:12px 0 2px}.price{font-weight:800;color:#bd2f78}.card p{font-size:14px;color:var(--muted);min-height:42px}
-.order{display:flex;margin-top:12px}.empty{padding:35px;text-align:center;border:1px dashed #e8c7d8;border-radius:16px;background:#fff}
+.empty{padding:35px;text-align:center;border:1px dashed #e8c7d8;border-radius:16px;background:#fff}
+.cart-section{max-width:850px;margin:20px auto 70px;padding:0 22px}
+.cart-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 35px rgba(72,30,58,.05)}
+.cart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.cart-items{display:grid;gap:10px}.cart-item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.cart-item strong{display:block}.cart-item small{color:var(--muted)}
+.quantity{display:flex;align-items:center;gap:8px}.quantity button,.clear-cart{border:1px solid var(--line);background:#fff5fa;border-radius:8px;padding:7px 10px;font-weight:800;cursor:pointer;color:var(--ink)}
+.cart-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;flex-wrap:wrap}
+.send-order{border:0;background:#168b57;color:#fff;border-radius:10px;padding:12px 17px;font-weight:800;cursor:pointer}
+.assist{position:fixed;right:18px;bottom:18px;z-index:5}.assist-toggle{border:0;border-radius:50px;padding:13px 18px;background:var(--pink);color:white;font-weight:800;box-shadow:0 8px 25px #d7358640;cursor:pointer}
+.assist-panel{display:none;width:min(330px,calc(100vw - 36px));background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 15px 45px #241b2725}
+.assist-panel.open{display:block}.assist-panel h3{margin:0 0 8px}.assist-panel button{display:block;width:100%;text-align:left;background:#fff5fa;border:1px solid var(--line);padding:9px;border-radius:9px;margin:7px 0;cursor:pointer;color:var(--ink)}
+.assist-answer{font-size:14px;color:var(--muted);padding:9px;background:#fffafd;border-radius:9px;min-height:48px}
 footer{padding:28px 20px;text-align:center;border-top:1px solid var(--line);color:var(--muted);background:white}
-@media(max-width:600px){header{height:64px}.brand{font-size:19px}nav{gap:12px}nav a{font-size:13px}.hero{padding:58px 18px}main{padding:30px 16px 50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:8px;border-radius:13px}.card img{height:175px}.card h3{font-size:15px}.card p{font-size:12px}.order{font-size:12px;padding:10px 8px}}
+button:focus-visible,a:focus-visible{outline:3px solid #d73586;outline-offset:3px}
+@media(max-width:600px){header{height:64px}.brand{font-size:19px}nav{gap:12px}nav a{font-size:13px}.hero{padding:58px 18px}main{padding:30px 16px 20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:8px;border-radius:13px}.card img{height:175px}.card h3{font-size:15px}.card p{font-size:12px}.cart-section{padding:0 14px}.cart-panel{padding:14px}.cart-item{grid-template-columns:1fr}.quantity{justify-content:flex-start}}
 </style>
 </head>
 <body>
 <header><a class="brand" href="./store.html" style="text-decoration:none;color:inherit">DUBAI <span>FASHION</span></a><nav><a href="#collection">Collection</a><a id="contactLink" href="#contact">Contact</a></nav></header>
 <section class="hero"><div class="eyebrow">THE NEW COLLECTION</div><h1 id="headline">Discover Your Style.</h1><p id="description">Explore our latest collection. New arrivals, timeless pieces and effortless style.</p><a class="button" id="heroContact" href="#contact">Chat with us</a></section>
 <main id="collection"><div class="section-head"><div><div class="eyebrow">CURATED FOR YOU</div><h2>Shop the collection</h2></div><span class="muted" id="count">0 products</span></div><div class="grid" id="products"><div class="empty"><h3>New collection coming soon</h3><p class="muted">Our latest products will appear here.</p></div></div></main>
-<div class="cartbar"><span id="cartSummary">Your order basket is empty</span><button id="sendOrder">Send order on WhatsApp</button></div>
-<div class="assist"><div class="assist-panel" id="assistPanel"><h3>Dubai Fashion Help</h3><p class="muted" style="font-size:13px">Choose a common question to get quick help.</p><button data-faq="order">How do I place an order?</button><button data-faq="delivery">What about delivery?</button><button data-faq="payment">How can I pay?</button><button data-faq="returns">Can I exchange an item?</button><div class="assist-answer" id="assistAnswer">Hello! Select a question above.</div></div><button class="assist-toggle" id="assistToggle">Need help?</button></div>
+<section class="cart-section" aria-labelledby="cartTitle"><div class="cart-panel"><div class="cart-head"><h2 id="cartTitle">Your order basket</h2><span class="muted" id="cartSummary" aria-live="polite">0 items</span></div><div id="cartItems" class="cart-items"><p class="muted">Your basket is empty. Add a product to get started.</p></div><div class="cart-actions"><button class="clear-cart" id="clearCart" type="button">Clear basket</button><button class="send-order" id="sendOrder" type="button">Send order on WhatsApp</button></div></div></section>
+<div class="assist"><div class="assist-panel" id="assistPanel"><h3>Dubai Fashion Quick Help</h3><p class="muted" style="font-size:13px">These are quick answers. For a personal response, contact the store on WhatsApp.</p><button data-faq="order">How do I place an order?</button><button data-faq="delivery">What about delivery?</button><button data-faq="payment">How can I pay?</button><button data-faq="returns">Can I exchange an item?</button><div class="assist-answer" id="assistAnswer" aria-live="polite">Hello! Select a question above.</div></div><button class="assist-toggle" id="assistToggle" aria-expanded="false" aria-controls="assistPanel">Need help?</button></div>
 <footer id="contact">© <span id="year"></span> Dubai Fashion · Designed with care</footer>
 <script>
 const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const filterCss=f=>{if(typeof f==='string'&&/^(brightness|contrast|saturate|sepia)\(/.test(f))return f;return ({bright:'brightness(1.12) contrast(1.05)',warm:'sepia(.15) saturate(1.1)',vivid:'saturate(1.35) contrast(1.08)',soft:'brightness(1.06) saturate(.9)'})[f]||'none'};
 const basket=[];
-function updateBasket(){document.getElementById('cartSummary').textContent=basket.length?basket.reduce((n,p)=>n+p.qty,0)+' item(s) in your order': 'Your order basket is empty';}
-document.getElementById('sendOrder').addEventListener('click',()=>{if(!basket.length){alert('Please add a product first.');return;}const data=basket.map(p=>p.name+' x '+p.qty+(p.price?' — '+p.price:'')).join('\\n');const msg='Hello Dubai Fashion! I would like to place this order:\\n'+data+'\\nPlease confirm availability, delivery and payment details.';const url=waLink(window.storeWhatsApp,msg);if(url)window.open(url,'_blank','noopener');else alert('The store has not published its WhatsApp number yet.');});
-document.getElementById('assistToggle').addEventListener('click',()=>document.getElementById('assistPanel').classList.toggle('open'));
-const faqAnswers={order:'Add products to your order basket, then select “Send order on WhatsApp”. The store will confirm your order directly.',delivery:'Please ask the store owner on WhatsApp to confirm delivery areas, charges and estimated timing.',payment:'Payment methods have not been specified on this website. Confirm safe payment options directly with the store before paying.',returns:'Exchange and return terms have not been published. Ask the store owner for the current policy before ordering.'};
-document.querySelectorAll('[data-faq]').forEach(b=>b.addEventListener('click',()=>document.getElementById('assistAnswer').textContent=faqAnswers[b.dataset.faq]));
-function waLink(number,text){const n=String(number||'').replace(/[^0-9]/g,'');return n?'https://wa.me/'+n+'?text='+encodeURIComponent(text):''}
+let storeBrand='Dubai Fashion';
+function waLink(number,message){const n=String(number||'').replace(/[^0-9]/g,'');return n?'https://wa.me/'+n+'?text='+encodeURIComponent(message):''}
+function renderBasket(){
+ const host=document.getElementById('cartItems');
+ const total=basket.reduce((sum,item)=>sum+item.qty,0);
+ document.getElementById('cartSummary').textContent=total+' item'+(total===1?'':'s');
+ if(!basket.length){host.innerHTML='<p class="muted">Your basket is empty. Add a product to get started.</p>';return}
+ host.innerHTML=basket.map((item,index)=>'<div class="cart-item"><div><strong>'+escapeHtml(item.name)+'</strong><small>'+escapeHtml(item.price||'Price on request')+'</small></div><div class="quantity"><button type="button" data-action="minus" data-index="'+index+'" aria-label="Decrease '+escapeHtml(item.name)+' quantity">−</button><span>'+item.qty+'</span><button type="button" data-action="plus" data-index="'+index+'" aria-label="Increase '+escapeHtml(item.name)+' quantity">+</button><button type="button" data-action="remove" data-index="'+index+'">Remove</button></div></div>').join('');
+}
+document.getElementById('cartItems').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-action]');if(!button)return;
+ const index=Number(button.dataset.index);const item=basket[index];if(!item)return;
+ if(button.dataset.action==='plus')item.qty++;
+ if(button.dataset.action==='minus')item.qty--;
+ if(button.dataset.action==='remove'||item.qty<=0)basket.splice(index,1);
+ renderBasket();
+});
+document.getElementById('clearCart').addEventListener('click',()=>{basket.length=0;renderBasket();});
+document.getElementById('sendOrder').addEventListener('click',()=>{
+ if(!basket.length){alert('Please add a product first.');return}
+ const lines=basket.map(item=>item.name+' x '+item.qty+(item.price?' — '+item.price:'')).join('\n');
+ const message='Hello '+storeBrand+'! I would like to place this order:\n'+lines+'\nPlease confirm availability, delivery and payment details.';
+ const url=waLink(window.storeWhatsApp,message);
+ if(url)window.open(url,'_blank','noopener');else alert('The store has not published its WhatsApp number yet.');
+});
+document.getElementById('assistToggle').addEventListener('click',()=>{
+ const panel=document.getElementById('assistPanel');const open=panel.classList.toggle('open');
+ document.getElementById('assistToggle').setAttribute('aria-expanded',String(open));
+});
+const faqAnswers={
+ order:'Add products to your order basket, adjust quantities if needed, then select “Send order on WhatsApp”. The store will confirm your order directly.',
+ delivery:'Please ask the store owner on WhatsApp to confirm delivery areas, charges and estimated timing.',
+ payment:'Payment methods have not been specified on this website. Confirm safe payment options directly with the store before paying.',
+ returns:'Exchange and return terms have not been published. Ask the store owner for the current policy before ordering.'
+};
+document.querySelectorAll('[data-faq]').forEach(button=>button.addEventListener('click',()=>document.getElementById('assistAnswer').textContent=faqAnswers[button.dataset.faq]));
 function render(data){
- const brand=escapeHtml(data.brand||'Dubai Fashion');
- document.title=brand+' — Shop the Collection';
- document.querySelector('.brand').innerHTML=brand.replace(' ',' <span>')+'</span>';
+ storeBrand=String(data.brand||'Dubai Fashion');
+ const brand=escapeHtml(storeBrand);
+ document.title=storeBrand+' — Shop the Collection';
+ document.querySelector('.brand').textContent=storeBrand;
  document.getElementById('headline').textContent=data.headline||'Discover Your Style.';
  document.getElementById('description').textContent=data.description||'Explore our latest collection.';
  window.storeWhatsApp=data.whatsapp||'';
- const contact=waLink(data.whatsapp,'Hello '+(data.brand||'Dubai Fashion')+'! I would like to ask about your collection.');
- for(const id of ['heroContact','contactLink']){const el=document.getElementById(id);if(contact){el.href=contact;el.target='_blank';el.rel='noopener'}else{el.href='#contact';}}
+ const contact=waLink(data.whatsapp,'Hello '+storeBrand+'! I would like to ask about your collection.');
+ for(const id of ['heroContact','contactLink']){const el=document.getElementById(id);if(contact){el.href=contact;el.target='_blank';el.rel='noopener'}else{el.href='#contact'}}
  const products=Array.isArray(data.products)?data.products:[];
  document.getElementById('count').textContent=products.length+' product'+(products.length===1?'':'s');
  const host=document.getElementById('products');
  if(!products.length){host.innerHTML='<div class="empty" style="grid-column:1/-1"><h3>New collection coming soon</h3><p class="muted">The store owner has not published products yet.</p></div>';return}
- host.innerHTML=products.map(p=>{
-  const img=String(p.image||'');
+ host.innerHTML=products.map((product,index)=>{
+  const img=String(product.image||'');
   const safeImg=/^(data:image\/(jpeg|png|webp);base64,|https:\/\/)/i.test(img)?img:'';
-  return '<article class="card">'+(safeImg?'<img loading="lazy" src="'+safeImg+'" alt="'+escapeHtml(p.name)+'" style="filter:'+filterCss(p.filter)+'">':'<div class="empty">Photo unavailable</div>')+'<h3>'+escapeHtml(p.name||'Product')+'</h3><div class="price">'+escapeHtml(p.price||'Price on request')+'</div><p>'+escapeHtml(p.description||'')+'</p><button class="add" data-add="'+escapeHtml(p.name||'Product')+'" data-price="'+escapeHtml(p.price||'')+'">Add to order</button></article>';
+  return '<article class="card">'+(safeImg?'<img loading="lazy" src="'+safeImg+'" alt="'+escapeHtml(product.name)+'" style="filter:'+filterCss(product.filter)+'">':'<div class="empty">Photo unavailable</div>')+'<h3>'+escapeHtml(product.name||'Product')+'</h3><div class="price">'+escapeHtml(product.price||'Price on request')+'</div><p>'+escapeHtml(product.description||'')+'</p><button class="add" type="button" data-add="'+index+'">Add to order</button></article>';
  }).join('');
- host.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>{const name=button.dataset.add;const found=basket.find(x=>x.name===name);if(found)found.qty++;else basket.push({name,price:button.dataset.price,qty:1});updateBasket();button.textContent='Added ✓';setTimeout(()=>button.textContent='Add to order',900);}));
- updateBasket();
+ host.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>{
+  const product=products[Number(button.dataset.add)];if(!product)return;
+  const existing=basket.find(item=>item.name===product.name&&item.price===product.price);
+  if(existing)existing.qty++;else basket.push({name:String(product.name||'Product'),price:String(product.price||''),qty:1});
+  renderBasket();button.textContent='Added ✓';setTimeout(()=>button.textContent='Add to order',900);
+ }));
 }
 document.getElementById('year').textContent=new Date().getFullYear();
-fetch('./products.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Catalog not published');return r.json()}).then(render).catch(()=>{document.getElementById('products').innerHTML='<div class="empty" style="grid-column:1/-1"><h3>Store catalog is not published yet</h3><p class="muted">The store owner needs to publish the latest products.json file.</p></div>';});
+renderBasket();
+fetch('./products.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Catalog not published');return response.json()}).then(render).catch(()=>{
+ document.getElementById('products').innerHTML='<div class="empty" style="grid-column:1/-1"><h3>Store catalog is not published yet</h3><p class="muted">The store owner needs to publish the latest products.json file.</p></div>';
+});
 </script>
 </body></html>
