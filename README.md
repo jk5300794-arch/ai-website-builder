@@ -44,3 +44,17 @@ This is a front-end prototype, not yet a fully AI-powered website builder. The p
 - Exported HTML uses the current preview text, button label, and accent color
 
 These editor and project-library features run in the browser. Projects remain on the same browser/device and are not synced to an account or cloud database. The app is still a prototype: the prompt preview is deterministic demo behavior, not real AI generation, and the visual editor is not yet a full drag-and-drop page editor.
+
+## Dubai Fashion storefront prototype
+
+The dashboard is rebranded as Dubai Fashion and includes a local product manager:
+- Add product name, price, description, and a JPG/PNG/WebP photo
+- Browser-side image resizing and simple visual filters (not AI photo editing)
+- Product cards shown in the dashboard's customer-view preview
+- WhatsApp order links can be enabled by entering a full international phone number
+
+Important limitations:
+- Product photos and product data are stored in the current browser only. They are not automatically uploaded to GitHub or a cloud database, and other customers cannot see this local preview from their own devices.
+- The WhatsApp field must be configured by the store owner before order links work.
+- Real AI customer support, autonomous website control, and AI-generated product photography are not connected. Those require a secure AI service/backend and appropriate API access.
+- This is a prototype dashboard, not yet a fully deployed public e-commerce store with shared inventory, checkout, or payment processing.
