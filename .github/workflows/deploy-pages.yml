@@ -1,4 +1,4 @@
-name: Deploy PinkBuild to GitHub Pages
+name: Deploy Dubai Fashion to GitHub Pages
 
 on:
   push:
@@ -24,18 +24,23 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate inline JavaScript
+      - name: Validate inline JavaScript on every HTML page
         run: |
           python - <<'PY'
           from pathlib import Path
           import re
-          html = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
-          if not scripts:
-              raise SystemExit("No inline JavaScript found")
-          Path("/tmp/pinkbuild-check.js").write_text("\n".join(scripts), encoding="utf-8")
+          import subprocess
+          files = list(Path(".").glob("*.html"))
+          if not files:
+              raise SystemExit("No HTML files found")
+          for file in files:
+              html = file.read_text(encoding="utf-8")
+              scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+              for index, script in enumerate(scripts):
+                  output = Path(f"/tmp/{file.stem}-{index}.js")
+                  output.write_text(script, encoding="utf-8")
+                  subprocess.run(["node", "--check", str(output)], check=True)
           PY
-          node --check /tmp/pinkbuild-check.js
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
