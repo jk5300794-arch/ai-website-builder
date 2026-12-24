@@ -1,23 +1,36 @@
 # PinkBuild — AI Website Builder
 
-A beginner-friendly, pink-and-white AI website builder prototype.
+A beginner-friendly, pink-and-white website builder prototype.
 
-## Current prototype
+## Available now
 
-- Responsive dashboard layout with sidebar navigation
+- Responsive dashboard for desktop and mobile
 - Website idea prompt and style selector
-- Interactive local preview generator (demo mode; no AI API connected yet)
-- Starter template cards
-- New demo project counter
-- No paid API key or subscription required for this frontend prototype
+- Interactive local preview (demo mode; no AI model is connected)
+- Starter design templates
+- Save projects in the current browser using local storage
+- Download a standalone HTML website file
+- No paid API key or subscription required for these local prototype features
 
-## Run it
+## Try it
 
-Open `index.html` in a browser, or enable GitHub Pages for this repository to publish the static prototype.
+Open `index.html` in a modern browser. Use **Generate preview** to shape the demo, **Save project** to keep it in this browser, and **Download website HTML** to export a basic standalone website.
 
-## Important
+Saved projects are stored only in the same browser/device. Clearing browser data may remove them.
 
-The current Generate Preview button creates a local visual preview from the text you enter. It does **not** call an AI model or generate production-ready website code yet. Real AI generation, project persistence, editing, export, authentication, and deployment workflows are future milestones.
+## Publishing with GitHub Pages
+
+The repository includes a GitHub Actions deployment workflow. The first-time Pages setup must be authorized in repository settings by an owner:
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment**, choose **GitHub Actions** if prompted.
+3. Save the setting. New pushes to `main` will trigger deployment.
+
+The workflow cannot enable Pages automatically when the connected GitHub token lacks permission to create the Pages site.
+
+## Important limitations
+
+This is a front-end prototype, not yet a fully AI-powered website builder. The preview is generated locally from the text entered; it does not call an AI model. Export currently creates a simple static HTML landing page. Cloud project sync, full visual editing, real AI code generation, authentication, and production deployment are future milestones.
 
 ## Repository
 
