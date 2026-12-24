@@ -13,8 +13,10 @@ A free, beginner-friendly storefront prototype published with GitHub Pages.
 - Product name, price, description, photo upload, resize and browser-side adjustments
 - Photo brightness, contrast, saturation and preset visual filters; edited photo download
 - Product catalog JSON export for publishing the latest products
-- Customer order basket with a WhatsApp order summary
-- FAQ help widget for common order, delivery, payment and exchange questions
+- Customer order basket with quantity increase/decrease, item removal and clear-basket controls
+- WhatsApp order summary with selected product names, quantities and prices
+- Quick-help FAQ for common order, delivery, payment and exchange questions
+- Keyboard focus styles, live basket status and mobile-friendly basket layout
 - GitHub Actions smoke tests, JavaScript syntax checks and GitHub Pages deployment
 
 ## Publish product updates
@@ -31,8 +33,8 @@ The exported JSON embeds product images as image data, so it can become large. B
 
 - Product editing is saved in the owner's browser. The public customer storefront reads the repository's published `products.json`; there is no automatic shared cloud database or one-click sync yet.
 - The photo tools are browser-based image adjustments, not generative AI image creation or AI retouching.
-- The FAQ widget uses prewritten answers. It is not a connected AI model and cannot understand arbitrary customer messages.
-- WhatsApp basket sends the customer’s selected product list to the store owner. Orders are not recorded in a private admin database and there is no order status dashboard.
+- The customer help widget uses prewritten answers. It is not a connected AI model and cannot understand arbitrary customer messages.
+- WhatsApp basket sends the customer's selected product list to the store owner. Orders are not recorded in a private admin database and there is no order status dashboard.
 - No online checkout, payment processing, customer accounts, delivery integration, or automatic inventory control is connected.
 - A genuine AI assistant, AI image generation, automatic catalog publishing and private order management require a secure backend and service credentials. Private API keys must never be placed in browser JavaScript.
 - Mobile responsiveness is checked by automated viewport/CSS smoke tests. This is not a substitute for testing on a range of real phones and browsers.
