@@ -1,60 +1,43 @@
-# PinkBuild — AI Website Builder
+# Dubai Fashion — Online Store
 
-A beginner-friendly, pink-and-white website builder prototype.
+A free, beginner-friendly storefront prototype published with GitHub Pages.
 
-## Available now
+## Public pages
 
-- Responsive dashboard for desktop and mobile
-- Website idea prompt and style selector
-- Interactive local preview (demo mode; no AI model is connected)
-- Starter design templates
-- Save projects in the current browser using local storage
-- Download a standalone HTML website file
-- No paid API key or subscription required for these local prototype features
+- Dashboard: https://jk5300794-arch.github.io/ai-website-builder/
+- Customer storefront: https://jk5300794-arch.github.io/ai-website-builder/store.html
 
-## Try it
+## Current features
 
-Open `index.html` in a modern browser. Use **Generate preview** to shape the demo, **Save project** to keep it in this browser, and **Download website HTML** to export a basic standalone website.
+- Dubai Fashion branded dashboard with responsive layout
+- Product name, price, description, and photo upload
+- Browser-side image resizing and basic visual filters
+- WhatsApp order links after the store owner enters a full international number
+- Downloadable standalone HTML storefront
+- Export public catalog as `products.json`
+- Separate public customer storefront reads `products.json`
+- GitHub Actions validates inline JavaScript and deploys the site to GitHub Pages
 
-Saved projects are stored only in the same browser/device. Clearing browser data may remove them.
+## Publish product updates
 
-## Publishing with GitHub Pages
+1. Open the dashboard and add products with their photos.
+2. Enter the store's WhatsApp number in international format (digits only).
+3. Choose **Export public products JSON** to download `products.json`.
+4. Replace the repository's existing `products.json` file with the exported file on GitHub.
+5. Wait for GitHub Pages deployment, then open the customer storefront link above.
 
-The repository includes a GitHub Actions deployment workflow. The first-time Pages setup must be authorized in repository settings by an owner:
-
-1. Open **Settings → Pages**.
-2. Under **Build and deployment**, choose **GitHub Actions** if prompted.
-3. Save the setting. New pushes to `main` will trigger deployment.
-
-The workflow cannot enable Pages automatically when the connected GitHub token lacks permission to create the Pages site.
+The exported JSON embeds product images as image data, so it can become large. Browser storage limits may restrict the number or size of products.
 
 ## Important limitations
 
-This is a front-end prototype, not yet a fully AI-powered website builder. The preview is generated locally from the text entered; it does not call an AI model. Export currently creates a simple static HTML landing page. Cloud project sync, full visual editing, real AI code generation, authentication, and production deployment are future milestones.
+- Product editing currently saves in the owner's browser. It does not automatically sync to GitHub or a shared cloud database.
+- The public storefront displays only the catalog version published in the repository's `products.json`. Exporting the file does not publish it automatically.
+- WhatsApp ordering opens a pre-filled WhatsApp message. It is not a payment gateway or automatic order-management system.
+- Image controls provide resizing and simple CSS filters; they are not AI photo generation or professional AI retouching.
+- No real AI assistant is connected. The dashboard's idea preview is local demo behavior, not an AI model.
+- There is no customer account system, online checkout, payment processing, or private order database yet.
+- A secure AI assistant, automated image generation, shared product database, and order dashboard require a backend and service credentials. Never put private API keys in browser JavaScript.
 
-## Repository
+## Free deployment
 
-`jk5300794-arch/ai-website-builder`
-
-## Premium editor features (local prototype)
-
-- Live editing for the brand name, page heading, description, and button label
-- Five accent-color choices (pink, purple, blue, green, and amber)
-- Saved-project library with open and delete actions
-- Exported HTML uses the current preview text, button label, and accent color
-
-These editor and project-library features run in the browser. Projects remain on the same browser/device and are not synced to an account or cloud database. The app is still a prototype: the prompt preview is deterministic demo behavior, not real AI generation, and the visual editor is not yet a full drag-and-drop page editor.
-
-## Dubai Fashion storefront prototype
-
-The dashboard is rebranded as Dubai Fashion and includes a local product manager:
-- Add product name, price, description, and a JPG/PNG/WebP photo
-- Browser-side image resizing and simple visual filters (not AI photo editing)
-- Product cards shown in the dashboard's customer-view preview
-- WhatsApp order links can be enabled by entering a full international phone number
-
-Important limitations:
-- Product photos and product data are stored in the current browser only. They are not automatically uploaded to GitHub or a cloud database, and other customers cannot see this local preview from their own devices.
-- The WhatsApp field must be configured by the store owner before order links work.
-- Real AI customer support, autonomous website control, and AI-generated product photography are not connected. Those require a secure AI service/backend and appropriate API access.
-- This is a prototype dashboard, not yet a fully deployed public e-commerce store with shared inventory, checkout, or payment processing.
+The site is hosted by GitHub Pages from the public repository. The deployment workflow runs after commits to `main`.
