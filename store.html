@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:#fffafd;color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 header{height:76px;padding:0 max(6vw,20px);display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
 .brand{font-size:22px;font-weight:850;letter-spacing:-.8px}.brand span{color:var(--pink)}
-nav{display:flex;gap:22px;align-items:center}nav a{color:var(--ink);text-decoration:none;font-weight:650}
+nav{display:flex;gap:22px;align-items:center}.connection-status{padding:8px 14px;text-align:center;font-size:12px;font-weight:750;background:#e9fff5;color:#16734f;border-bottom:1px solid #c8f0df}.connection-status.offline{background:#fff3df;color:#8a5700;border-color:#f4dfb8}nav a{color:var(--ink);text-decoration:none;font-weight:650}
 .hero{text-align:center;padding:78px 20px 68px;background:radial-gradient(circle at 50% 0,#ffe3f1,transparent 65%),linear-gradient(135deg,#fff5fa,#fff)}
 .eyebrow{font-size:12px;letter-spacing:2px;color:#c62d7a;font-weight:800;text-transform:uppercase}
 h1{font-size:clamp(38px,6vw,66px);line-height:1.05;letter-spacing:-2px;margin:14px auto;max-width:850px}
@@ -42,6 +42,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #d73586;outline-offset:3p
 </style>
 </head>
 <body>
+<div id="connectionStatus" class="connection-status" role="status" aria-live="polite">Online · Latest collection available</div>
 <header><a class="brand" href="./store.html" style="text-decoration:none;color:inherit">DUBAI <span>FASHION</span></a><nav><a href="#collection">Collection</a><a id="contactLink" href="#contact">Contact</a></nav></header>
 <section class="hero"><div class="eyebrow">THE NEW COLLECTION</div><h1 id="headline">Discover Your Style.</h1><p id="description">Explore our latest collection. New arrivals, timeless pieces and effortless style.</p><a class="button" id="heroContact" href="#contact">Chat with us</a></section>
 <main id="collection"><div class="section-head"><div><div class="eyebrow">CURATED FOR YOU</div><h2>Shop the collection</h2></div><span class="muted" id="count">0 products</span></div><div class="grid" id="products"><div class="empty"><h3>New collection coming soon</h3><p class="muted">Our latest products will appear here.</p></div></div></main>
@@ -118,6 +119,9 @@ function render(data){
   renderBasket();button.textContent='Added ✓';setTimeout(()=>button.textContent='Add to order',900);
  }));
 }
+const connectionStatus=document.getElementById('connectionStatus');
+function updateConnectionStatus(){const online=navigator.onLine;connectionStatus.textContent=online?'Online · Latest collection available':'Offline · Showing the last saved collection on this device';connectionStatus.classList.toggle('offline',!online)}
+window.addEventListener('online',updateConnectionStatus);window.addEventListener('offline',updateConnectionStatus);updateConnectionStatus();
 document.getElementById('year').textContent=new Date().getFullYear();
 renderBasket();
 if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
