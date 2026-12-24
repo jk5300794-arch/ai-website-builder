@@ -1,7 +1,6 @@
 from pathlib import Path
 import re
 import subprocess
-import sys
 
 root = Path(".")
 html_files = sorted(root.glob("*.html"))
@@ -19,13 +18,11 @@ for page in html_files:
 
 dashboard = (root / "index.html").read_text(encoding="utf-8")
 store = (root / "store.html").read_text(encoding="utf-8")
-for required in ["productBrightness", "photoBrightness", "photoContrast", "photoSaturation", "downloadEditedPhoto", "exportCatalog"]:
-    if required == "productBrightness":
-        continue
+for required in ["photoBrightness", "photoContrast", "photoSaturation", "downloadEditedPhoto", "exportCatalog"]:
     assert required in dashboard, f"Dashboard missing {required}"
-for required in ["cartSummary", "sendOrder", "assistPanel", "data-faq", "products.json"]:
+for required in ["cartSummary", "cartItems", "sendOrder", "clearCart", "data-action", "assistPanel", "data-faq", "products.json"]:
     assert required in store, f"Storefront missing {required}"
 
 catalog = root / "products.json"
 assert catalog.exists(), "products.json must exist"
-print("Dubai Fashion smoke tests passed: dashboard, mobile breakpoints, photo tools, storefront, basket, FAQ and catalog.")
+print("Dubai Fashion smoke tests passed: dashboard, mobile breakpoints, photo tools, catalog, basket controls and customer help.")
