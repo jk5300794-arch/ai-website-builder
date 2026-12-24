@@ -58,7 +58,7 @@
           <div class="hint">This first version creates a local visual concept. Live AI generation will be added later with a suitable API.</div>
         </div>
         <div class="panel">
-          <div class="panel-head"><h2>Live preview</h2><span class="pill">RESPONSIVE</span></div><div class="controls" style="margin:0 0 12px"><button class="select" id="saveProject">Save project</button><button class="primary" id="exportSite">Download website HTML</button></div>
+          <div class="panel-head"><h2>Live preview</h2><span class="pill">RESPONSIVE</span></div><div class="controls" style="margin:0 0 12px"><button class="select" id="saveProject">Save project</button><button class="primary" id="exportSite">Download website HTML</button><button class="select" id="exportCatalog">Export public products JSON</button></div>
           <div class="preview-wrap"><div class="browserbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:7px">your-website.preview</span></div>
             <div class="preview"><div class="site-nav"><span id="previewBrand">Dubai Fashion</span><span>Home　 Shop　 Contact</span></div><div class="site-hero"><small>NEW COLLECTION</small><h3 id="previewTitle">Discover Your Style.</h3><p id="previewText">Explore the latest fashion collection at Dubai Fashion.</p><span class="mockbtn" id="previewButton">Shop Now</span></div><div class="site-cards"><div class="site-card"></div><div class="site-card"></div><div class="site-card"></div></div></div>
           </div>
@@ -205,6 +205,19 @@
     const contact=shopWhatsApp?'https://wa.me/'+shopWhatsApp+'?text='+encodeURIComponent('Hello Dubai Fashion! I would like to ask about your collection.'):'#';
     const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dubai Fashion</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 Arial,sans-serif;color:#29212b;background:#fffafd}.head{padding:22px 7%;font-size:25px;font-weight:bold;border-bottom:1px solid #f2dce8}.hero{text-align:center;padding:65px 16px;background:linear-gradient(135deg,#fff0f7,#fff)}.hero h1{font-size:clamp(32px,6vw,54px);margin:10px}.hero p{color:#756a77}.contact,.order{display:inline-block;background:#168b57;color:white;text-decoration:none;text-align:center;padding:12px 18px;border-radius:10px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:25px 7%}.card{border:1px solid #f2dce8;border-radius:15px;padding:12px;background:white}.card img{width:100%;height:250px;object-fit:cover;border-radius:10px}.card h2{font-size:19px;margin:10px 0 3px}.card p{color:#756a77}.order{display:block;margin-top:12px}.note{font-size:13px}@media(max-width:600px){.grid{grid-template-columns:1fr}}</style></head><body><header class="head">'+esc($('previewBrand').textContent||'Dubai Fashion')+'</header><section class="hero"><h1>'+esc($('previewTitle').textContent||'Discover Your Style.')+'</h1><p>'+esc($('previewText').textContent||'Explore our latest collection.')+'</p><a class="contact" href="'+contact+'" target="_blank" rel="noopener">Chat on WhatsApp</a></section><main class="grid">'+(cards||'<p>No products added yet.</p>')+'</main></body></html>';
     const blob=new Blob([html],{type:'text/html'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dubai-fashion-store.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);notify('Customer storefront downloaded with product photos and WhatsApp links.');
+  });
+  $('exportCatalog').addEventListener('click',()=>{
+    const catalog={
+      brand:$('previewBrand').textContent||'Dubai Fashion',
+      headline:$('previewTitle').textContent||'Discover Your Style.',
+      description:$('previewText').textContent||'Explore our latest collection.',
+      whatsapp:shopWhatsApp,
+      products:shopProducts
+    };
+    const blob=new Blob([JSON.stringify(catalog,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='products.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    notify('Public store data exported. Add products.json to the GitHub repository to update the customer store.');
   });
   document.querySelectorAll('.template').forEach(card=>card.addEventListener('click',()=>{
     const name=card.dataset.template;$('prompt').value='Create a '+name+' website with a polished pink and white visual style.';
