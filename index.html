@@ -84,10 +84,11 @@
           <label class="wide">Description<textarea id="productDescription" class="select" rows="2" maxlength="240" placeholder="Product details for customers"></textarea></label>
           <label>Upload photo<input id="productImage" class="select" type="file" accept="image/png,image/jpeg,image/webp"></label>
           <label>Photo look<select id="productFilter" class="select"><option value="none">Original</option><option value="bright">Bright & clear</option><option value="warm">Warm tone</option><option value="vivid">Vivid colors</option><option value="soft">Soft luxury</option></select></label>
+          <label>Brightness <input id="photoBrightness" type="range" min="70" max="140" value="100"></label><label>Contrast <input id="photoContrast" type="range" min="70" max="140" value="100"></label><label>Saturation <input id="photoSaturation" type="range" min="0" max="180" value="100"></label>
         </div>
-        <div id="uploadPreview" hidden class="upload-preview"><img id="uploadPreviewImage" alt="Product preview"><span>Selected photo preview</span></div>
+        <div id="uploadPreview" hidden class="upload-preview"><img id="uploadPreviewImage" alt="Product preview"><span>Selected photo preview<br><small>Adjust brightness, contrast and color below.</small></span></div>
         <div class="controls"><span class="hint" id="imageStatus">Choose a product photo.</span><button class="primary" id="addProduct">Add product</button></div>
-        <div class="panel-head" style="margin-top:22px"><h2>Your products</h2><span class="pill" id="productTotal">0 PRODUCTS</span></div>
+        <div class="controls"><button class="select" id="downloadEditedPhoto" type="button">Download edited photo</button><span class="hint">Edits are visual adjustments, not generative AI.</span></div><div class="panel-head" style="margin-top:22px"><h2>Your products</h2><span class="pill" id="productTotal">0 PRODUCTS</span></div>
         <div id="productList" class="product-grid"></div>
       </section>
       <section class="panel" style="margin-bottom:22px"><div class="panel-head"><h2>Customer storefront preview</h2><span class="pill">CUSTOMER VIEW</span></div>
@@ -152,7 +153,9 @@
   try{shopProducts=JSON.parse(localStorage.getItem("dubai-fashion-products")||"[]");}catch{shopProducts=[];}
   try{shopWhatsApp=localStorage.getItem("dubai-fashion-whatsapp")||"";}catch{shopWhatsApp="";}
   $("whatsappInput").value=shopWhatsApp;
-  function productFilterCss(f){return f==="bright"?"brightness(1.12) contrast(1.05)":f==="warm"?"sepia(.15) saturate(1.1)":f==="vivid"?"saturate(1.35) contrast(1.08)":f==="soft"?"brightness(1.06) saturate(.9)":"none";}
+  function productFilterCss(f){if(typeof f==="string"&&/^(brightness|contrast|saturate|sepia)\(/.test(f))return f;return f==="bright"?"brightness(1.12) contrast(1.05)":f==="warm"?"sepia(.15) saturate(1.1)":f==="vivid"?"saturate(1.35) contrast(1.08)":f==="soft"?"brightness(1.06) saturate(.9)":"none";}
+  function customPhotoFilter(){return "brightness("+$("photoBrightness").value+"%) contrast("+$("photoContrast").value+"%) saturate("+$("photoSaturation").value+"%)";}
+  function updatePhotoPreview(){if(chosenProductPhoto){$("uploadPreviewImage").style.filter=productFilterCss($("productFilter").value)+" "+customPhotoFilter();}}
   function saveShopProducts(){try{localStorage.setItem("dubai-fashion-products",JSON.stringify(shopProducts));return true;}catch{return false;}}
   function shopOrderLink(p){return shopWhatsApp?"https://wa.me/"+shopWhatsApp+"?text="+encodeURIComponent("Hello Dubai Fashion! I want to order "+p.name+(p.price?" | Price: "+p.price:"")):"";}
   function renderShop(){
@@ -170,10 +173,12 @@
     if(file.size>10*1024*1024){notify("Choose a photo smaller than 10 MB.");return;}
     const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement("canvas");const scale=Math.min(1,1200/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);chosenProductPhoto=canvas.toDataURL("image/jpeg",.82);$("uploadPreviewImage").src=chosenProductPhoto;$("uploadPreview").hidden=false;$("imageStatus").textContent="Photo ready. Select a photo look and add product.";};img.src=reader.result;};reader.readAsDataURL(file);
   });
-  $("productFilter").addEventListener("change",()=>$("uploadPreviewImage").style.filter=productFilterCss($("productFilter").value));
+  $("productFilter").addEventListener("change",updatePhotoPreview);
+  ["photoBrightness","photoContrast","photoSaturation"].forEach(id=>$(id).addEventListener("input",updatePhotoPreview));
+  $("downloadEditedPhoto").addEventListener("click",()=>{if(!chosenProductPhoto){notify("Upload a photo first.");return;}const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=img.width;c.height=img.height;const ctx=c.getContext("2d");ctx.filter=productFilterCss($("productFilter").value)+" "+customPhotoFilter();ctx.drawImage(img,0,0);const a=document.createElement("a");a.href=c.toDataURL("image/jpeg",.92);a.download="dubai-fashion-edited-photo.jpg";a.click();};img.src=chosenProductPhoto;});
   $("addProduct").addEventListener("click",()=>{
     const name=$("productName").value.trim();if(!name){notify("Enter a product name.");return;}if(!chosenProductPhoto){notify("Upload a product photo first.");return;}
-    shopProducts.unshift({id:Date.now(),name,price:$("productPrice").value.trim(),description:$("productDescription").value.trim(),image:chosenProductPhoto,filter:$("productFilter").value});
+    shopProducts.unshift({id:Date.now(),name,price:$("productPrice").value.trim(),description:$("productDescription").value.trim(),image:chosenProductPhoto,filter:productFilterCss($("productFilter").value)+" "+customPhotoFilter()});
     if(!saveShopProducts()){shopProducts.shift();notify("Browser storage is full. Try a smaller photo.");return;}
     $("productName").value="";$("productPrice").value="";$("productDescription").value="";$("productImage").value="";chosenProductPhoto="";$("uploadPreview").hidden=true;$("imageStatus").textContent="Product added.";renderShop();notify("Product added to Dubai Fashion.");
   });
