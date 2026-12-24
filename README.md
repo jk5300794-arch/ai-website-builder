@@ -35,3 +35,12 @@ This is a front-end prototype, not yet a fully AI-powered website builder. The p
 ## Repository
 
 `jk5300794-arch/ai-website-builder`
+
+## Premium editor features (local prototype)
+
+- Live editing for the brand name, page heading, description, and button label
+- Five accent-color choices (pink, purple, blue, green, and amber)
+- Saved-project library with open and delete actions
+- Exported HTML uses the current preview text, button label, and accent color
+
+These editor and project-library features run in the browser. Projects remain on the same browser/device and are not synced to an account or cloud database. The app is still a prototype: the prompt preview is deterministic demo behavior, not real AI generation, and the visual editor is not yet a full drag-and-drop page editor.
