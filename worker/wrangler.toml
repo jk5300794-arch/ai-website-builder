@@ -1,0 +1,8 @@
+name = "dubai-fashion-publisher"
+main = "src/index.js"
+compatibility_date = "2026-12-24"
+
+[vars]
+ALLOWED_ORIGIN = "https://jk5300794-arch.github.io"
+GITHUB_OWNER = "jk5300794-arch"
+GITHUB_REPO = "ai-website-builder"
