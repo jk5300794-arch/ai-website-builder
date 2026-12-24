@@ -9,14 +9,13 @@ A free, beginner-friendly storefront prototype published with GitHub Pages.
 
 ## Current features
 
-- Dubai Fashion branded dashboard with responsive layout
-- Product name, price, description, and photo upload
-- Browser-side image resizing and basic visual filters
-- WhatsApp order links after the store owner enters a full international number
-- Downloadable standalone HTML storefront
-- Export public catalog as `products.json`
-- Separate public customer storefront reads `products.json`
-- GitHub Actions validates inline JavaScript and deploys the site to GitHub Pages
+- Dubai Fashion branded dashboard and responsive customer storefront
+- Product name, price, description, photo upload, resize and browser-side adjustments
+- Photo brightness, contrast, saturation and preset visual filters; edited photo download
+- Product catalog JSON export for publishing the latest products
+- Customer order basket with a WhatsApp order summary
+- FAQ help widget for common order, delivery, payment and exchange questions
+- GitHub Actions smoke tests, JavaScript syntax checks and GitHub Pages deployment
 
 ## Publish product updates
 
@@ -24,20 +23,20 @@ A free, beginner-friendly storefront prototype published with GitHub Pages.
 2. Enter the store's WhatsApp number in international format (digits only).
 3. Choose **Export public products JSON** to download `products.json`.
 4. Replace the repository's existing `products.json` file with the exported file on GitHub.
-5. Wait for GitHub Pages deployment, then open the customer storefront link above.
+5. Wait for GitHub Pages deployment, then open the customer storefront.
 
 The exported JSON embeds product images as image data, so it can become large. Browser storage limits may restrict the number or size of products.
 
 ## Important limitations
 
-- Product editing currently saves in the owner's browser. It does not automatically sync to GitHub or a shared cloud database.
-- The public storefront displays only the catalog version published in the repository's `products.json`. Exporting the file does not publish it automatically.
-- WhatsApp ordering opens a pre-filled WhatsApp message. It is not a payment gateway or automatic order-management system.
-- Image controls provide resizing and simple CSS filters; they are not AI photo generation or professional AI retouching.
-- No real AI assistant is connected. The dashboard's idea preview is local demo behavior, not an AI model.
-- There is no customer account system, online checkout, payment processing, or private order database yet.
-- A secure AI assistant, automated image generation, shared product database, and order dashboard require a backend and service credentials. Never put private API keys in browser JavaScript.
+- Product editing is saved in the owner's browser. The public customer storefront reads the repository's published `products.json`; there is no automatic shared cloud database or one-click sync yet.
+- The photo tools are browser-based image adjustments, not generative AI image creation or AI retouching.
+- The FAQ widget uses prewritten answers. It is not a connected AI model and cannot understand arbitrary customer messages.
+- WhatsApp basket sends the customer’s selected product list to the store owner. Orders are not recorded in a private admin database and there is no order status dashboard.
+- No online checkout, payment processing, customer accounts, delivery integration, or automatic inventory control is connected.
+- A genuine AI assistant, AI image generation, automatic catalog publishing and private order management require a secure backend and service credentials. Private API keys must never be placed in browser JavaScript.
+- Mobile responsiveness is checked by automated viewport/CSS smoke tests. This is not a substitute for testing on a range of real phones and browsers.
 
 ## Free deployment
 
-The site is hosted by GitHub Pages from the public repository. The deployment workflow runs after commits to `main`.
+The site is hosted by GitHub Pages from this repository. GitHub Actions validates the HTML pages and deploys changes pushed to `main`.
