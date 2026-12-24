@@ -73,7 +73,7 @@
           <label style="display:grid;gap:5px;color:#817584;font-size:12px">Button text<input id="buttonInput" class="select" value="Shop Now" maxlength="24" /></label>
           <label style="display:grid;gap:5px;color:#817584;font-size:12px">Accent color<select id="accentInput" class="select"><option value="#e94e9b">Pink</option><option value="#805ad5">Purple</option><option value="#3182ce">Blue</option><option value="#159a72">Green</option><option value="#d68a22">Amber</option></select></label>
         </div>
-        <div class="hint">Changes appear in the preview immediately. Save your project to keep the latest version in this browser.</div>
+        <div class="hint">Changes appear in the preview immediately. Save your project to keep the latest version in this browser.</div><label style="display:grid;gap:6px;margin-top:14px;font-weight:700">WhatsApp number for orders<input id="whatsappInput" class="select" type="tel" placeholder="Country code + number, digits only"><span class="hint">Add your full international number to receive customer orders.</span></label>
       </section>
       <section class="panel" style="margin:22px 0" id="productManager">
         <div class="panel-head"><h2>Dubai Fashion Product Manager</h2><span class="pill">PRODUCT UPLOAD</span></div>
@@ -117,7 +117,9 @@
   $('projectCount').textContent = String(projects).padStart(2,'0');
   function notify(message){const t=$('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
   function applyEditor(){
-    $('previewBrand').textContent=$('brandInput').value.trim()||'YourBrand';
+    $('previewBrand').textContent=$('brandInput').value.trim()||'Dubai Fashion';
+    $('storeTitle').textContent=$('brandInput').value.trim()||'Dubai Fashion';
+    $('storeSubtitle').textContent=$('previewText').textContent;
     $('previewTitle').textContent=$('titleInput').value.trim()||'A beautiful idea starts here.';
     $('previewText').textContent=$('descriptionInput').value.trim()||'Add a description for your website.';
     $('previewButton').textContent=$('buttonInput').value.trim()||'Get started';
@@ -143,6 +145,39 @@
     if(open){const p=savedProjects.find(x=>String(x.id)===open.dataset.openProject);if(p)openProject(p);}
     if(del){savedProjects=savedProjects.filter(x=>String(x.id)!==del.dataset.deleteProject);try{localStorage.setItem('pinkbuild-projects',JSON.stringify(savedProjects));projects=savedProjects.length;$('projectCount').textContent=String(projects).padStart(2,'0');renderProjects();notify('Project deleted from this browser.');}catch{notify('Could not update browser storage.');}}
   });
+
+  let shopProducts=[];
+  let shopWhatsApp="";
+  let chosenProductPhoto="";
+  try{shopProducts=JSON.parse(localStorage.getItem("dubai-fashion-products")||"[]");}catch{shopProducts=[];}
+  try{shopWhatsApp=localStorage.getItem("dubai-fashion-whatsapp")||"";}catch{shopWhatsApp="";}
+  $("whatsappInput").value=shopWhatsApp;
+  function productFilterCss(f){return f==="bright"?"brightness(1.12) contrast(1.05)":f==="warm"?"sepia(.15) saturate(1.1)":f==="vivid"?"saturate(1.35) contrast(1.08)":f==="soft"?"brightness(1.06) saturate(.9)":"none";}
+  function saveShopProducts(){try{localStorage.setItem("dubai-fashion-products",JSON.stringify(shopProducts));return true;}catch{return false;}}
+  function shopOrderLink(p){return shopWhatsApp?"https://wa.me/"+shopWhatsApp+"?text="+encodeURIComponent("Hello Dubai Fashion! I want to order "+p.name+(p.price?" | Price: "+p.price:"")):"";}
+  function renderShop(){
+    $("productTotal").textContent=shopProducts.length+" PRODUCTS";
+    $("productList").innerHTML=shopProducts.length?shopProducts.map(p=>'<article class="product-card"><img src="'+p.image+'" alt="'+escapeHtml(p.name)+'" style="filter:'+productFilterCss(p.filter)+'"><h3>'+escapeHtml(p.name)+'</h3><b>'+escapeHtml(p.price||"Price on request")+'</b><p>'+escapeHtml(p.description||"")+'</p><button class="select" data-remove-product="'+p.id+'">Remove</button></article>').join(""):'<p class="hint">No products yet. Upload your first product photo above.</p>';
+    $("storeProducts").innerHTML=shopProducts.length?shopProducts.map(p=>'<article class="product-card"><img src="'+p.image+'" alt="'+escapeHtml(p.name)+'" style="filter:'+productFilterCss(p.filter)+'"><h3>'+escapeHtml(p.name)+'</h3><b>'+escapeHtml(p.price||"Price on request")+'</b><p>'+escapeHtml(p.description||"")+'</p>'+(shopOrderLink(p)?'<a class="product-order" href="'+shopOrderLink(p)+'" target="_blank" rel="noopener">Order on WhatsApp</a>':'<p class="hint">Add WhatsApp number to enable orders.</p>')+'</article>').join(""):'<p class="hint">Your products will appear here.</p>';
+    $("storeWhatsApp").href=shopWhatsApp?"https://wa.me/"+shopWhatsApp+"?text="+encodeURIComponent("Hello Dubai Fashion! I want to ask about your collection."):"#";
+    $("storeWhatsApp").onclick=shopWhatsApp?null:(e=>{e.preventDefault();notify("Add your WhatsApp number in the customization section.");});
+    $("productList").querySelectorAll("[data-remove-product]").forEach(btn=>btn.addEventListener("click",()=>{shopProducts=shopProducts.filter(p=>String(p.id)!==btn.dataset.removeProduct);saveShopProducts();renderShop();}));
+  }
+  $("whatsappInput").addEventListener("input",()=>{shopWhatsApp=$("whatsappInput").value.replace(/[^0-9]/g,"");try{localStorage.setItem("dubai-fashion-whatsapp",shopWhatsApp);}catch{}renderShop();});
+  $("productImage").addEventListener("change",()=>{
+    const file=$("productImage").files[0];if(!file)return;
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){notify("Choose a JPG, PNG or WebP photo.");return;}
+    if(file.size>10*1024*1024){notify("Choose a photo smaller than 10 MB.");return;}
+    const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement("canvas");const scale=Math.min(1,1200/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);chosenProductPhoto=canvas.toDataURL("image/jpeg",.82);$("uploadPreviewImage").src=chosenProductPhoto;$("uploadPreview").hidden=false;$("imageStatus").textContent="Photo ready. Select a photo look and add product.";};img.src=reader.result;};reader.readAsDataURL(file);
+  });
+  $("productFilter").addEventListener("change",()=>$("uploadPreviewImage").style.filter=productFilterCss($("productFilter").value));
+  $("addProduct").addEventListener("click",()=>{
+    const name=$("productName").value.trim();if(!name){notify("Enter a product name.");return;}if(!chosenProductPhoto){notify("Upload a product photo first.");return;}
+    shopProducts.unshift({id:Date.now(),name,price:$("productPrice").value.trim(),description:$("productDescription").value.trim(),image:chosenProductPhoto,filter:$("productFilter").value});
+    if(!saveShopProducts()){shopProducts.shift();notify("Browser storage is full. Try a smaller photo.");return;}
+    $("productName").value="";$("productPrice").value="";$("productDescription").value="";$("productImage").value="";chosenProductPhoto="";$("uploadPreview").hidden=true;$("imageStatus").textContent="Product added.";renderShop();notify("Product added to Dubai Fashion.");
+  });
+
   $('generate').addEventListener('click',()=>{
     const value=$('prompt').value.trim();
     if(!value){notify('Please describe your website idea first.');$('prompt').focus();return}
@@ -184,6 +219,7 @@
   }));
   applyEditor();
   renderProjects();
+  renderShop();
 </script>
 </body>
 </html>
