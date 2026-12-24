@@ -23,6 +23,10 @@ for required in ["photoBrightness", "photoContrast", "photoSaturation", "downloa
 for required in ["cartSummary", "cartItems", "sendOrder", "clearCart", "data-action", "assistPanel", "data-faq", "products.json"]:
     assert required in store, f"Storefront missing {required}"
 
+assert 'manifest.webmanifest' in dashboard and 'serviceWorker.register' in dashboard, "Dashboard must support offline shell"
+assert 'manifest.webmanifest' in store and 'dubai-fashion-basket' in store, "Storefront must include app manifest and persistent basket"
+assert (root / "sw.js").exists(), "Service worker must exist"
+assert (root / "icon.svg").exists(), "App icon must exist"
 catalog = root / "products.json"
 assert catalog.exists(), "products.json must exist"
 print("Dubai Fashion smoke tests passed: dashboard, mobile breakpoints, photo tools, catalog, basket controls and customer help.")
