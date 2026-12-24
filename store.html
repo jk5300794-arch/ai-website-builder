@@ -38,7 +38,7 @@ footer{padding:28px 20px;text-align:center;border-top:1px solid var(--line);colo
 <footer id="contact">© <span id="year"></span> Dubai Fashion · Designed with care</footer>
 <script>
 const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const filterCss=f=>{if(typeof f==='string'&&/^(brightness|contrast|saturate|sepia)\\(/.test(f))return f;return ({bright:'brightness(1.12) contrast(1.05)',warm:'sepia(.15) saturate(1.1)',vivid:'saturate(1.35) contrast(1.08)',soft:'brightness(1.06) saturate(.9)'})[f]||'none'};
+const filterCss=f=>{if(typeof f==='string'&&/^(brightness|contrast|saturate|sepia)\(/.test(f))return f;return ({bright:'brightness(1.12) contrast(1.05)',warm:'sepia(.15) saturate(1.1)',vivid:'saturate(1.35) contrast(1.08)',soft:'brightness(1.06) saturate(.9)'})[f]||'none'};
 const basket=[];
 function updateBasket(){document.getElementById('cartSummary').textContent=basket.length?basket.reduce((n,p)=>n+p.qty,0)+' item(s) in your order': 'Your order basket is empty';}
 document.getElementById('sendOrder').addEventListener('click',()=>{if(!basket.length){alert('Please add a product first.');return;}const data=basket.map(p=>p.name+' x '+p.qty+(p.price?' — '+p.price:'')).join('\\n');const msg='Hello Dubai Fashion! I would like to place this order:\\n'+data+'\\nPlease confirm availability, delivery and payment details.';const url=waLink(window.storeWhatsApp,msg);if(url)window.open(url,'_blank','noopener');else alert('The store has not published its WhatsApp number yet.');});
