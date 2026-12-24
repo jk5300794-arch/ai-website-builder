@@ -4,6 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#fff7fb" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <title>Dubai Fashion — Online Store</title>
   <style>
     :root{--ink:#241b27;--muted:#817584;--pink:#e94e9b;--pink2:#ff8fc5;--pale:#fff1f8;--line:#f1e4ed;--white:#fff;--shadow:0 18px 50px rgba(72,30,58,.08)}
@@ -242,6 +244,7 @@
   applyEditor();
   renderProjects();
   renderShop();
+  if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
