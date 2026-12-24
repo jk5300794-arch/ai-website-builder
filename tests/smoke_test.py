@@ -26,6 +26,9 @@ for required in ["cartSummary", "cartItems", "sendOrder", "clearCart", "data-act
 assert 'manifest.webmanifest' in dashboard and 'serviceWorker.register' in dashboard, "Dashboard must support offline shell"
 assert 'manifest.webmanifest' in store and 'dubai-fashion-basket' in store, "Storefront must include app manifest and persistent basket"
 assert (root / "sw.js").exists(), "Service worker must exist"
+subprocess.run(["node", "--check", str(root / "sw.js")], check=True)
+assert 'connectionStatus' in dashboard and 'navigator.onLine' in dashboard, "Dashboard must show offline status"
+assert 'connectionStatus' in store and 'navigator.onLine' in store, "Storefront must show offline status"
 assert (root / "icon.svg").exists(), "App icon must exist"
 subprocess.run(["node", "--check", str(root / "sw.js")], check=True)
 import json
