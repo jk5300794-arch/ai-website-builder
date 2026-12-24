@@ -23,11 +23,13 @@
     .templates-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.template{overflow:hidden;cursor:pointer;transition:.2s}.template:hover{transform:translateY(-3px);border-color:#efafd0}.thumb{height:110px;padding:12px;background:linear-gradient(135deg,#ffe1ef,#fff7fb);display:flex;align-items:center;justify-content:center}.thumb .mini{width:75%;height:78px;background:white;border-radius:8px;box-shadow:0 5px 16px #b94a7d20;padding:9px}.mini-line{height:5px;background:#f4d5e4;border-radius:5px;margin:5px auto;width:70%}.mini-block{height:25px;border-radius:5px;background:#ffe8f2;margin-top:8px}.template-info{padding:12px}.template-info b{font-size:12px}.template-info span{display:block;color:var(--muted);font-size:10px;margin-top:3px}
     .product-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.product-form label{display:grid;gap:6px;font-size:14px;font-weight:700;color:#655866}.product-form .wide{grid-column:1/-1}.product-form input,.product-form textarea,.product-form select{width:100%;min-width:0}.upload-preview{display:flex;align-items:center;gap:12px;padding:12px;margin-top:12px;border:1px dashed #e9b7d0;border-radius:13px;background:#fff8fc}.upload-preview img{width:90px;height:90px;object-fit:cover;border-radius:10px}.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.product-card{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;min-width:0}.product-card img{width:100%;height:190px;object-fit:cover;border-radius:10px;background:#fff1f8}.product-card h3{font-size:16px;margin:9px 0 3px}.product-card p{font-size:13px;color:var(--muted);margin:5px 0}.store-hero{text-align:center;padding:25px 14px;margin-bottom:16px;border-radius:15px;background:linear-gradient(135deg,#fff0f7,#fff)}.store-hero h2{font-size:28px;margin:4px}.store-hero p{font-size:15px;color:var(--muted)}.order-button,.product-order{display:inline-block;background:#168b57;color:white;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:800}.product-order{display:block;text-align:center;margin-top:10px;padding:10px}
     .toast{position:fixed;right:22px;bottom:22px;background:#2b2230;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+    .connection-status{padding:8px 14px;text-align:center;font-size:12px;font-weight:750;background:#e9fff5;color:#16734f;border-bottom:1px solid #c8f0df}.connection-status.offline{background:#fff3df;color:#8a5700;border-color:#f4dfb8}
     @media(max-width:900px){.app{grid-template-columns:75px 1fr}aside{padding:20px 10px}.brand{justify-content:center;padding:0}.brand-name,.nav-label,.nav button .nav-text,.side-bottom{display:none}.nav button{justify-content:center;padding:12px}.builder{grid-template-columns:1fr}.content{padding:24px}.topbar{padding:0 22px}}
     @media(max-width:600px){.product-form{grid-template-columns:1fr}.product-form .wide{grid-column:auto}.app{grid-template-columns:1fr}aside{display:none}.content{padding:20px 14px}.topbar{height:60px;padding:0 15px}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:25px}.stats{grid-template-columns:1fr}.templates{grid-template-columns:1fr 1fr}.templates .template:last-child{display:none}.builder{grid-template-columns:1fr}.panel{padding:15px}}
   </style>
 </head>
 <body>
+<div id="connectionStatus" class="connection-status" role="status" aria-live="polite">Online · Your changes are saved in this browser</div>
 <div class="app">
   <aside>
     <div class="brand"><div class="logo">DF</div><span class="brand-name">Dubai Fashion</span></div>
@@ -244,6 +246,9 @@
   applyEditor();
   renderProjects();
   renderShop();
+  const connectionStatus=$('connectionStatus');
+  function updateConnectionStatus(){const online=navigator.onLine;connectionStatus.textContent=online?'Online · Your products and edits are saved in this browser':'Offline · You can continue editing; publishing needs internet';connectionStatus.classList.toggle('offline',!online)}
+  window.addEventListener('online',updateConnectionStatus);window.addEventListener('offline',updateConnectionStatus);updateConnectionStatus();
   if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
