@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff7fb">
+<meta name="theme-color" content="#fff7fb"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="description" content="Discover the latest fashion collection at Dubai Fashion. Browse products and place an order through WhatsApp.">
 <title>Dubai Fashion — Shop the Collection</title>
 <style>
@@ -51,13 +51,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #d73586;outline-offset:3p
 <script>
 const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const filterCss=f=>{if(typeof f==='string'&&/^(brightness|contrast|saturate|sepia)\(/.test(f))return f;return ({bright:'brightness(1.12) contrast(1.05)',warm:'sepia(.15) saturate(1.1)',vivid:'saturate(1.35) contrast(1.08)',soft:'brightness(1.06) saturate(.9)'})[f]||'none'};
-const basket=[];
+let basket=[];
+try{const saved=JSON.parse(localStorage.getItem('dubai-fashion-basket')||'[]');if(Array.isArray(saved))basket=saved.filter(item=>item&&typeof item.name==='string'&&Number.isInteger(item.qty)&&item.qty>0).slice(0,50)}catch{basket=[]}
+function saveBasket(){try{localStorage.setItem('dubai-fashion-basket',JSON.stringify(basket))}catch{}}
+
 let storeBrand='Dubai Fashion';
 function waLink(number,message){const n=String(number||'').replace(/[^0-9]/g,'');return n?'https://wa.me/'+n+'?text='+encodeURIComponent(message):''}
 function renderBasket(){
  const host=document.getElementById('cartItems');
  const total=basket.reduce((sum,item)=>sum+item.qty,0);
  document.getElementById('cartSummary').textContent=total+' item'+(total===1?'':'s');
+ saveBasket();
  if(!basket.length){host.innerHTML='<p class="muted">Your basket is empty. Add a product to get started.</p>';return}
  host.innerHTML=basket.map((item,index)=>'<div class="cart-item"><div><strong>'+escapeHtml(item.name)+'</strong><small>'+escapeHtml(item.price||'Price on request')+'</small></div><div class="quantity"><button type="button" data-action="minus" data-index="'+index+'" aria-label="Decrease '+escapeHtml(item.name)+' quantity">−</button><span>'+item.qty+'</span><button type="button" data-action="plus" data-index="'+index+'" aria-label="Increase '+escapeHtml(item.name)+' quantity">+</button><button type="button" data-action="remove" data-index="'+index+'">Remove</button></div></div>').join('');
 }
@@ -116,6 +120,7 @@ function render(data){
 }
 document.getElementById('year').textContent=new Date().getFullYear();
 renderBasket();
+if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 fetch('./products.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Catalog not published');return response.json()}).then(render).catch(()=>{
  document.getElementById('products').innerHTML='<div class="empty" style="grid-column:1/-1"><h3>Store catalog is not published yet</h3><p class="muted">The store owner needs to publish the latest products.json file.</p></div>';
 });
