@@ -57,7 +57,7 @@
           <div class="hint">This first version creates a local visual concept. Live AI generation will be added later with a suitable API.</div>
         </div>
         <div class="panel">
-          <div class="panel-head"><h2>Live preview</h2><span class="pill">RESPONSIVE</span></div>
+          <div class="panel-head"><h2>Live preview</h2><span class="pill">RESPONSIVE</span></div><div class="controls" style="margin:0 0 12px"><button class="select" id="saveProject">Save project</button><button class="primary" id="exportSite">Download website HTML</button></div>
           <div class="preview-wrap"><div class="browserbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:7px">your-website.preview</span></div>
             <div class="preview"><div class="site-nav"><span id="previewBrand">YourBrand</span><span>Home　 About　 Contact</span></div><div class="site-hero"><small>WELCOME TO YOUR NEW WEBSITE</small><h3 id="previewTitle">A beautiful idea starts here.</h3><p id="previewText">A clean, modern website concept designed to help your next big idea stand out.</p><span class="mockbtn">Get started</span></div><div class="site-cards"><div class="site-card"></div><div class="site-card"></div><div class="site-card"></div></div></div>
           </div>
@@ -76,7 +76,10 @@
 <div class="toast" id="toast" role="status"></div>
 <script>
   const $ = (id) => document.getElementById(id);
-  let projects = 1;
+  let savedProjects = [];
+  try { savedProjects = JSON.parse(localStorage.getItem('pinkbuild-projects') || '[]'); } catch { savedProjects = []; }
+  let projects = Math.max(1, savedProjects.length);
+  $('projectCount').textContent = String(projects).padStart(2,'0');
   function notify(message){const t=$('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
   $('generate').addEventListener('click',()=>{
     const value=$('prompt').value.trim();
@@ -88,7 +91,19 @@
     $('previewBrand').textContent=(clean.split(' ').slice(0,2).join(' ')||'YourBrand').slice(0,22);
     notify('Your website concept preview is ready!');
   });
-  $('newProject').addEventListener('click',()=>{projects++;$('projectCount').textContent=String(projects).padStart(2,'0');$('prompt').value='';$('previewTitle').textContent='A beautiful idea starts here.';notify('New demo project started.')});
+  $('newProject').addEventListener('click',()=>{$('prompt').value='';$('previewTitle').textContent='A beautiful idea starts here.';$('previewText').textContent='A clean, modern website concept designed to help your next big idea stand out.';$('previewBrand').textContent='YourBrand';notify('New draft started. Save it when ready.')});
+  $('saveProject').addEventListener('click',()=>{
+    const project={id:Date.now(),name:$('previewBrand').textContent,description:$('prompt').value.trim(),style:$('style').value,title:$('previewTitle').textContent,text:$('previewText').textContent,savedAt:new Date().toISOString()};
+    savedProjects.unshift(project);savedProjects=savedProjects.slice(0,30);
+    try{localStorage.setItem('pinkbuild-projects',JSON.stringify(savedProjects));projects=savedProjects.length;$('projectCount').textContent=String(projects).padStart(2,'0');notify('Project saved in this browser.');}
+    catch{notify('Browser storage is unavailable. Please allow site storage.');}
+  });
+  $('exportSite').addEventListener('click',()=>{
+    const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+    const brand=esc($('previewBrand').textContent),title=esc($('previewTitle').textContent),description=esc($('previewText').textContent);
+    const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+brand+'</title><style>*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;color:#29212b;background:#fffafd}.nav{padding:22px 7%;font-weight:bold;border-bottom:1px solid #f2dce8}.hero{text-align:center;padding:100px 20px;background:linear-gradient(135deg,#fff0f7,#fff)}h1{font-size:clamp(32px,6vw,58px);max-width:800px;margin:0 auto 18px}.hero p{color:#756a77;max-width:560px;margin:0 auto 28px;line-height:1.7}.btn{display:inline-block;background:#e94e9b;color:white;text-decoration:none;padding:13px 22px;border-radius:10px;font-weight:bold}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:35px 7%}.card{height:120px;border-radius:14px;background:#fff0f7;border:1px solid #f5dce9}@media(max-width:600px){.cards{grid-template-columns:1fr}}</style></head><body><nav class="nav">'+brand+'</nav><main class="hero"><h1>'+title+'</h1><p>'+description+'</p><a class="btn" href="mailto:hello@example.com">Get in touch</a></main><section class="cards"><div class="card"></div><div class="card"></div><div class="card"></div></section></body></html>';
+    const blob=new Blob([html],{type:'text/html'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-website.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);notify('Website HTML downloaded. Open it in your browser.');
+  });
   document.querySelectorAll('.template').forEach(card=>card.addEventListener('click',()=>{
     const name=card.dataset.template;$('prompt').value='Create a '+name+' website with a polished pink and white visual style.';
     $('previewTitle').textContent=name;$('previewText').textContent='A starter concept for your '+name.toLowerCase()+'. Add your own description and generate a preview.';notify(name+' template selected.');
