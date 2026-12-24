@@ -30,6 +30,9 @@ subprocess.run(["node", "--check", str(root / "sw.js")], check=True)
 assert 'connectionStatus' in dashboard and 'navigator.onLine' in dashboard, "Dashboard must show offline status"
 assert 'connectionStatus' in store and 'navigator.onLine' in store, "Storefront must show offline status"
 assert (root / "icon.svg").exists(), "App icon must exist"
+assert (root / "worker/src/index.js").exists(), "Secure publishing Worker must exist"
+subprocess.run(["node", "--check", str(root / "worker/src/index.js")], check=True)
+assert "publishCatalog" in dashboard and "publishApiUrl" in dashboard, "Dashboard must include automatic publishing controls"
 subprocess.run(["node", "--check", str(root / "sw.js")], check=True)
 import json
 with (root / "manifest.webmanifest").open(encoding="utf-8") as manifest_file:
