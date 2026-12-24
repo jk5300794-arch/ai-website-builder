@@ -9,7 +9,7 @@ A free, beginner-friendly storefront prototype published with GitHub Pages.
 
 ## Current features
 
-- Installable web-app manifest, branded icon and offline shell caching for the dashboard/storefront
+- Installable web-app manifest, branded icon, online/offline status and offline shell caching for the dashboard/storefront
 - Customer order basket is saved in the same browser and restored after a page refresh
 
 - Dubai Fashion branded dashboard and responsive customer storefront
@@ -32,7 +32,11 @@ A free, beginner-friendly storefront prototype published with GitHub Pages.
 
 The exported JSON embeds product images as image data, so it can become large. Browser storage limits may restrict the number or size of products.
 
-The offline shell caches the dashboard and storefront pages. The latest product catalog still needs an internet connection to refresh; the service worker checks the network for `products.json` before using a cached copy.
+The offline shell pre-caches the dashboard, storefront, app icon, manifest and current `products.json`. When online, the service worker refreshes the catalog; when offline, it serves the last cached catalog. Product photos are embedded in that catalog, so previously published products can remain visible offline. Dashboard edits and uploaded product photos remain in the same browser storage. Publishing and WhatsApp orders still require internet access.
+
+## Automatic product publishing
+
+Automatic publishing is not enabled yet. GitHub Pages is a static host and cannot safely accept a product catalog upload from the public browser without an authenticated server. Do not put a GitHub token or private API key in `index.html`, `store.html`, or other browser files. A secure publishing service must authenticate the store owner and write the exported catalog to the repository. This requires the owner to authorize a backend account and configure private credentials outside the website.
 
 ## Important limitations
 
