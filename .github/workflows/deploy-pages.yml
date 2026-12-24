@@ -24,6 +24,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Run storefront and responsive smoke tests
+        run: python tests/smoke_test.py
+
       - name: Validate inline JavaScript on every HTML page
         run: |
           python - <<'PY'
