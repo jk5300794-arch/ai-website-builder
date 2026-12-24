@@ -27,6 +27,11 @@ assert 'manifest.webmanifest' in dashboard and 'serviceWorker.register' in dashb
 assert 'manifest.webmanifest' in store and 'dubai-fashion-basket' in store, "Storefront must include app manifest and persistent basket"
 assert (root / "sw.js").exists(), "Service worker must exist"
 assert (root / "icon.svg").exists(), "App icon must exist"
+subprocess.run(["node", "--check", str(root / "sw.js")], check=True)
+import json
+with (root / "manifest.webmanifest").open(encoding="utf-8") as manifest_file:
+    manifest = json.load(manifest_file)
+assert manifest.get("name") == "Dubai Fashion", "Manifest brand must be Dubai Fashion"
 catalog = root / "products.json"
 assert catalog.exists(), "products.json must exist"
 print("Dubai Fashion smoke tests passed: dashboard, mobile breakpoints, photo tools, catalog, basket controls and customer help.")
