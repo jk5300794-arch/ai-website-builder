@@ -36,7 +36,7 @@ The offline shell pre-caches the dashboard, storefront, app icon, manifest and c
 
 ## Automatic product publishing
 
-Automatic publishing is not enabled yet. GitHub Pages is a static host and cannot safely accept a product catalog upload from the public browser without an authenticated server. Do not put a GitHub token or private API key in `index.html`, `store.html`, or other browser files. A secure publishing service must authenticate the store owner and write the exported catalog to the repository. This requires the owner to authorize a backend account and configure private credentials outside the website.
+The dashboard now includes a **Publish products automatically** control and a secure Cloudflare Worker backend scaffold in `worker/`. Automatic publishing becomes active only after the store owner deploys that Worker and configures its two private secrets. Follow [worker/README.md](worker/README.md) for the one-time setup. The GitHub token stays on the Worker and must never be put in browser files or shared in chat. After setup, enter the Worker URL in the dashboard and use the separate publishing password when publishing. GitHub Actions then deploys the updated customer catalog.
 
 ## Important limitations
 
@@ -45,7 +45,7 @@ Automatic publishing is not enabled yet. GitHub Pages is a static host and canno
 - The customer help widget uses prewritten answers. It is not a connected AI model and cannot understand arbitrary customer messages.
 - WhatsApp basket sends the customer's selected product list to the store owner. Orders are not recorded in a private admin database and there is no order status dashboard.
 - No online checkout, payment processing, customer accounts, delivery integration, or automatic inventory control is connected.
-- A genuine AI assistant, AI image generation, automatic catalog publishing and private order management require a secure backend and service credentials. Private API keys must never be placed in browser JavaScript.
+- A genuine AI assistant, AI image generation and private order management still require additional services. Automatic catalog publishing has a secure backend scaffold, but requires the owner to deploy it and configure private credentials before it can be used. Private API keys must never be placed in browser JavaScript.
 - Mobile responsiveness is checked by automated viewport/CSS smoke tests. This is not a substitute for testing on a range of real phones and browsers.
 
 ## Free deployment
