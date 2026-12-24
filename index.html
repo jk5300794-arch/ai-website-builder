@@ -94,7 +94,7 @@
   const $ = (id) => document.getElementById(id);
   let savedProjects = [];
   try { savedProjects = JSON.parse(localStorage.getItem('pinkbuild-projects') || '[]'); } catch { savedProjects = []; }
-  let projects = Math.max(1, savedProjects.length);
+  let projects = savedProjects.length;
   $('projectCount').textContent = String(projects).padStart(2,'0');
   function notify(message){const t=$('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
   function applyEditor(){
