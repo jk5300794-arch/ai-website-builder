@@ -62,7 +62,7 @@
           <div class="hint">This first version creates a local visual concept. Live AI generation will be added later with a suitable API.</div>
         </div>
         <div class="panel">
-          <div class="panel-head"><h2>Live preview</h2><span class="pill">RESPONSIVE</span></div><div class="controls" style="margin:0 0 12px"><button class="select" id="saveProject">Save project</button><button class="primary" id="exportSite">Download website HTML</button><button class="select" id="exportCatalog">Export public products JSON</button></div>
+          <div class="panel-head"><h2>Live preview</h2><span class="pill">RESPONSIVE</span></div><div class="controls" style="margin:0 0 12px"><button class="select" id="saveProject">Save project</button><button class="primary" id="exportSite">Download website HTML</button><button class="select" id="exportCatalog">Export public products JSON</button><button class="primary" id="publishCatalog" type="button">Publish products automatically</button></div>
           <div class="preview-wrap"><div class="browserbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:7px">your-website.preview</span></div>
             <div class="preview"><div class="site-nav"><span id="previewBrand">Dubai Fashion</span><span>Home　 Shop　 Contact</span></div><div class="site-hero"><small>NEW COLLECTION</small><h3 id="previewTitle">Discover Your Style.</h3><p id="previewText">Explore the latest fashion collection at Dubai Fashion.</p><span class="mockbtn" id="previewButton">Shop Now</span></div><div class="site-cards"><div class="site-card"></div><div class="site-card"></div><div class="site-card"></div></div></div>
           </div>
@@ -78,6 +78,7 @@
           <label style="display:grid;gap:5px;color:#817584;font-size:12px">Accent color<select id="accentInput" class="select"><option value="#e94e9b">Pink</option><option value="#805ad5">Purple</option><option value="#3182ce">Blue</option><option value="#159a72">Green</option><option value="#d68a22">Amber</option></select></label>
         </div>
         <div class="hint">Changes appear in the preview immediately. Save your project to keep the latest version in this browser.</div><label style="display:grid;gap:6px;margin-top:14px;font-weight:700">WhatsApp number for orders<input id="whatsappInput" class="select" type="tel" placeholder="Country code + number, digits only"><span class="hint">Add your full international number to receive customer orders.</span></label>
+         <label style="display:grid;gap:6px;margin-top:14px;font-weight:700">Secure publishing service URL<input id="publishApiUrl" class="select" type="url" placeholder="Add your Cloudflare Worker URL after setup"><span class="hint">This connects the dashboard to your private publishing service. Never enter a GitHub token here.</span></label><p class="hint" id="publishStatus" role="status" aria-live="polite">Automatic publishing needs a one-time secure backend setup.</p>
       </section>
       <section class="panel" style="margin:22px 0" id="productManager">
         <div class="panel-head"><h2>Dubai Fashion Product Manager</h2><span class="pill">PRODUCT UPLOAD</span></div>
@@ -227,6 +228,27 @@
     const url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download='products.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
     notify('Public store data exported. Add products.json to the GitHub repository to update the customer store.');
+  });
+  const publishApiField=$('publishApiUrl');
+  try{publishApiField.value=localStorage.getItem('dubai-fashion-publish-api')||''}catch{}
+  publishApiField.addEventListener('change',()=>{try{localStorage.setItem('dubai-fashion-publish-api',publishApiField.value.trim())}catch{}});
+  $('publishCatalog').addEventListener('click',async()=>{
+    const endpoint=publishApiField.value.trim();
+    if(!endpoint){$('publishStatus').textContent='Add your secure publishing service URL first. See the setup guide in GitHub.';return}
+    if(!/^https:\/\//i.test(endpoint)){notify('Publishing URL must start with https://');return}
+    if(!shopProducts.length){$('publishStatus').textContent='Add at least one product before publishing.';return}
+    const password=prompt('Enter your private publishing password. Do not enter your GitHub token here.');
+    if(!password)return;
+    const catalog={brand:$('previewBrand').textContent||'Dubai Fashion',headline:$('previewTitle').textContent||'Discover Your Style.',description:$('previewText').textContent||'Explore our latest collection.',whatsapp:shopWhatsApp,products:shopProducts};
+    const button=$('publishCatalog');button.disabled=true;button.textContent='Publishing…';$('publishStatus').textContent='Securely sending your catalog…';
+    try{
+      const response=await fetch(endpoint.replace(/\/$/, '')+'/publish',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+password},body:JSON.stringify(catalog)});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(result.error||'Publishing failed. Check your backend setup.');
+      $('publishStatus').textContent='Published successfully. Your customer store will update after GitHub Pages deploys.';
+      notify('Products published. GitHub Pages is updating.');
+    }catch(error){$('publishStatus').textContent=error.message||'Could not publish. Check your internet and service URL.';notify('Automatic publishing did not complete.')}
+    finally{button.disabled=false;button.textContent='Publish products automatically'}
   });
   document.querySelectorAll('.template').forEach(card=>card.addEventListener('click',()=>{
     const name=card.dataset.template;$('prompt').value='Create a '+name+' website with a polished pink and white visual style.';
